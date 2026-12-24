@@ -1,0 +1,24 @@
+{
+  "title": "The Logarithmic Order of the Number of Homotopy Types of Simplicial Complexes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Coshida, Tae",
+      "orcid": "0009-0005-8592-8389",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "We determine the order of magnitude of the base-two logarithm of the number h(n) of homotopy types of simplicial complexes on n vertices: log_2 h(n) = Theta(binomial(n, floor(n/2))). The upper bound follows from known estimates for Dedekind numbers. The contribution is an explicit lower-bound construction realizing prescribed finite abelian groups as integral homology of rationally acyclic simplicial complexes with full lower skeleton. This is an unreviewed preprint.",
+  "keywords": [
+    "simplicial complexes",
+    "homotopy types",
+    "torsion homology",
+    "finite abelian groups",
+    "Dedekind numbers",
+    "combinatorial topology"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0",
+  "notes": "Preprint, not peer reviewed. AI systems from Anthropic Claude, OpenAI GPT, and Google Gemini families contributed to the research workflow; details in the manuscript. No DOI has been reserved or registered."
+}
