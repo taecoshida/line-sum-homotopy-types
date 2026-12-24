@@ -1,0 +1,928 @@
+% Draft manuscript. Build: pdflatex, bibtex, pdflatex, pdflatex.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array,enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Ht}{\widetilde H}
+\newcommand{\Ct}{\widetilde C}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\bx}{\operatorname{box}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\bin}{\operatorname{bin}}
+\newcommand{\pair}{\operatorname{pair}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spos}{\operatorname{sp}}
+\newcommand{\upd}{\mathrm{upd}}
+\newcommand{\Neg}{\mathrm{Neg}}
+\newcommand{\Posa}{\mathrm{Pos}_1}
+\newcommand{\Posb}{\mathrm{Pos}_2}
+\newcommand{\Sum}{\mathrm{Sum}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Def}{\mathrm{Def}}
+\newcommand{\dn}[1]{{\downarrow}#1}
+\newcommand{\ax}[1]{^{(\hat{#1})}}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+
+\title[Homotopy types of simplicial complexes]{The logarithmic order of the number of homotopy types of simplicial complexes}
+\author{Tae Coshida}
+\address{Independent Researcher}
+\thanks{ORCID: 0009-0005-8592-8389. This manuscript is an unreviewed preprint.}
+\date{Draft of 25 December 2026. Not peer reviewed.}
+\subjclass[2020]{Primary 05E45; Secondary 05A16, 55U10, 15B36}
+\keywords{simplicial complex, homotopy type, torsion in homology, $\mathbb Q$-acyclic complex, Smith normal form, Dedekind numbers, combinatorial Gray code}
+
+\hypersetup{pdftitle={The logarithmic order of the number of homotopy types of simplicial complexes},pdfauthor={Tae Coshida}}
+
+\begin{document}
+\begin{abstract}
+Let $h(n)$ be the number of homotopy types of finite simplicial complexes on $n$ vertices. We prove that
+\[
+\log_2 h(n)=\Theta\biggl(\binom{n}{\fl{n/2}}\biggr),
+\]
+equivalently $\log_2\log_2 h(n)=n-\tfrac12\log_2 n+O(1)$. The upper bound is the classical estimate for Dedekind numbers. Our contribution is the lower bound; the best one we found in the literature is Newman's $h(n)\ge 2^{2^{0.02n}}$ for large $n$. It follows from a realization theorem. For every $n\ge 103$ and all integers $m_1,\dots,m_r\ge2$ whose binary digits number at most $\binom{n-74}{\fl{n/2}-23}$ in total, there is a complex on exactly $n$ vertices, containing every face of dimension at most $\fl{n/2}$, whose only nonzero reduced integral homology group is $\bigoplus_j\Z/m_j$ in degree $\fl{n/2}$. Each cyclic summand can be removed, independently of the others, by exchanging a single facet. The construction is explicit. It writes binary digits along a list of sets of constant size and transports them by integer equations that use $24$ auxiliary three-point join factors, whatever the value of $n$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The counting problem}
+
+Let $h(n)$ denote the number of homotopy types of finite simplicial complexes with exactly $n$ vertices, and write $B_n=\binom{n}{\fl{n/2}}$. The question of how $h(n)$ grows was raised by Nanda, and Kalai conjectured that the growth is doubly exponential; both are recorded in \cite[Section~1]{Newman2022}. An upper bound is immediate from known results. A complex on a fixed vertex set is determined by the antichain of its facets, so the number of labeled complexes is at most the Dedekind number $M(n)$, the number of antichains of subsets of an $n$-element set. Kleitman \cite{Kleitman1969} proved that $\log_2M(n)=(1+o(1))B_n$; see Kleitman and Markowsky \cite{KleitmanMarkowsky1975} for a sharper error term and \cite{JenssenMalekshahianPark2026} for recent refinements. Newman \cite[Theorem~1]{Newman2022} settled Kalai's conjecture by proving
+\begin{equation}\label{eq:newman}
+h(n)\ge 2^{2^{0.02n}}\qquad\text{for all large }n .
+\end{equation}
+We determine the order of magnitude of $\log_2h(n)$.
+
+\begin{theorem}\label{thm:count}
+There is an absolute constant $c>0$ such that, for all sufficiently large $n$,
+\[
+2^{cB_n}\le h(n)\le 2^{(1+o(1))B_n}.
+\]
+More precisely, $\liminf_{n\to\infty}\log_2h(n)/B_n\ge 2^{-74}$ and $\limsup_{n\to\infty}\log_2h(n)/B_n\le1$. In particular
+\[
+\log_2h(n)=\Theta(B_n),\qquad \log_2\log_2h(n)=n-\tfrac12\log_2n+O(1).
+\]
+\end{theorem}
+
+The upper bound is known, as explained above; the contribution of this paper is the lower bound. We obtain it by realizing many groups as homology groups in one and the same degree.
+
+\subsection{The realization theorem}
+
+For an integer $m\ge1$ let $\ell(m)=\fl{\log_2m}+1$ be its number of binary digits. Homology is reduced and has integer coefficients unless another coefficient group is shown. Following Kalai \cite{Kalai1983}, we call a $d$-dimensional complex $T$ that contains all subsets of its vertex set of size at most $d$ a \emph{$\Q$-acyclic complex with full $(d-1)$-skeleton} if $\Ht_*(T;\Q)=0$.
+
+Throughout the paper, $n$ is an integer and
+\begin{equation}\label{eq:params}
+\begin{aligned}
+a&=24,&\qquad s&=n-1-3a=n-73,\\
+k&=\fl{n/2}+2-a=\fl{n/2}-22,&\qquad d&=k-1+a=\fl{n/2}+1 .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:T}
+Let $n\ge103$, let $r\ge0$, and let $m_1,\dots,m_r\ge2$ be integers with
+\begin{equation}\label{eq:capacity}
+\sum_{j=1}^r\ell(m_j)\le\binom{s-1}{k-1}=\binom{n-74}{\fl{n/2}-23}.
+\end{equation}
+Then there is a $d$-dimensional simplicial complex $T$ with exactly $n$ vertices such that the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.6em]
+\item $\Ht_{d-1}(T;\Z)\cong\bigoplus_{j=1}^r\Z/m_j$, where $d-1=\fl{n/2}$.
+\item $\Ht_i(T;\Z)=0$ for every $i\ne d-1$.
+\item $T$ is a $\Q$-acyclic complex with full $(d-1)$-skeleton, and it has $\binom{n-1}{d}$ facets of dimension $d$.
+\item For each $j$ there is a complex $T^{(j)}$, obtained from $T$ by removing one $d$-dimensional face and adding one $d$-simplex not in $T$, that satisfies \textup{(iii)}, has $\Ht_{d-1}(T^{(j)};\Z)\cong\bigoplus_{i\ne j}\Z/m_i$, and has no homology in other degrees.
+\item More generally, for each $\Xi\subseteq\{1,\dots,r\}$ the exchanges for all $j\in\Xi$ can be made simultaneously. The resulting complex $T^{(\Xi)}$ satisfies \textup{(iii)}, has $\Ht_{d-1}(T^{(\Xi)};\Z)\cong\bigoplus_{j\notin\Xi}\Z/m_j$, and has no homology in other degrees.
+\end{enumerate}
+\end{theorem}
+
+The list $(m_j)$ is arbitrary: repetitions are allowed and no divisibility is assumed. For $r=0$ all reduced homology of $T$ vanishes. The assumption $n\ge103$ only says that the parameters are admissible.
+
+\begin{lemma}\label{lem:103}
+$2\le k<s$ holds if and only if $n\ge103$.
+\end{lemma}
+\begin{proof}
+$k\ge2\iff\fl{n/2}\ge24\iff n\ge48$, and $k<s\iff\fl{n/2}-22<n-73\iff n-\fl{n/2}>51\iff\ce{n/2}\ge52\iff n\ge103$.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+There is an absolute constant $c>0$ such that for every $n\ge103$ every finite abelian group $G$ of order at most $2^{cB_n}$ is isomorphic to $\Ht_{\fl{n/2}}(T;\Z)$ for a complex $T$ as in Theorem~\textup{\ref{thm:T}}.
+\end{corollary}
+
+Theorem~\ref{thm:count} and Corollary~\ref{cor:uniform} are deduced from Theorem~\ref{thm:T} in Section~\ref{sec:count}.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+
+For $d\ge2$ and a finite abelian group $G$, Newman \cite{Newman2018} studies the least number $T_d(G)$ of vertices of a complex $X$ of dimension $d$ for which the torsion subgroup of $H_{d-1}(X)$ is isomorphic to $G$. He proves that for each fixed $d$
+\[
+c_d(\log|G|)^{1/d}\le T_d(G)\le C_d(\log|G|)^{1/d},
+\]
+where the lower bound goes back to Kalai \cite{Kalai1983}. The bound \eqref{eq:newman} rests on a version in growing dimension \cite[Theorem~2]{Newman2022}: for large $d$, every abelian group of order $2^{2^d}$ is the torsion subgroup of $H_{d-1}$ of a $d$-dimensional complex on $25d$ vertices. Newman also states that the method gives $T_d(G)\le C\,d\,(\log|G|)^{1/d}$ with an absolute constant $C$ for all $d\ge2$ and all $G$ \cite[Section~4]{Newman2022}. (Numbers of theorems and questions in \cite{Newman2018,Newman2022} refer to the arXiv versions.) Table~\ref{tab:compare} compares these results with Theorem~\ref{thm:T}.
+
+\begin{table}[ht]
+\small\centering
+\caption{Realization of prescribed torsion. In the first two rows the torsion subgroup of $H_{d-1}$ is prescribed; in the last two, the whole reduced homology.}\label{tab:compare}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+Source & Groups & Vertices $n$ and dimension \\ \midrule
+Newman \cite[Thm.~1]{Newman2018} & all finite abelian groups & dimension $d$ fixed, $n\asymp_d(\log|G|)^{1/d}$ \\
+Newman \cite[Thm.~2]{Newman2022} & abelian, order $2^{2^d}$ & dimension $d$ large, $n=25d$ \\
+Houlberg \cite[Sec.~4.5, Remark]{Houlberg2026} & certain cyclic groups & join of $n/3$ three-point sets, dimension $n/3-1$ \\
+Theorem~\ref{thm:T} & all with \eqref{eq:capacity} & dimension $\fl{n/2}+1$, full $\fl{n/2}$-skeleton \\ \bottomrule
+\end{tabular}
+\end{table}
+
+At the end of \cite{Newman2022} Newman conjectures that
+\[
+T_d(G)\le(1+o_d(1))\,\frac{d}{e\log 2}\,(\log|G|)^{1/d},
+\]
+and remarks that this would imply $\log_2\log_2h(n)/n\to1$. Theorem~\ref{thm:count} contains the latter statement. We neither use nor prove the conjectured inequality. Newman also asks \cite[Question~2]{Newman2018} whether, for fixed $d$, every finite abelian group is $H_{d-1}$ of a $\Q$-acyclic complex on $O_d((\log|G|)^{1/d})$ vertices. Theorem~\ref{thm:T} produces $\Q$-acyclic complexes in the range $n\approx2d$; it does not answer the question for fixed $d$.
+
+Several ingredients of our construction have direct predecessors.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Joins of three-point sets.} Houlberg \cite[Section~4.5, Remark]{Houlberg2026} removes facets from a join of three-point sets, identifies the resulting homology with the cokernel of an evaluation matrix, and obtains spanning trees of the join with cyclic torsion. Section~\ref{sec:top} uses the same mechanism for the join of three-point sets with a skeleton of a simplex. His construction also strings many multiplications along a colored Gray path so that each connecting line meets two active entries \cite[Sections~3.3--3.5]{Houlberg2026}, and \cite[Proposition~11]{Houlberg2026} treats the replacement of an input row by an output row; our Sections~\ref{sec:G}--\ref{sec:diag} play analogous roles for lists of constant weight.
+\item \emph{Local equations.} The implementation of signed integer equations by deleting ternary cells in Section~\ref{sec:L} is that of the author's earlier preprint \cite[Section~11, Lemma~10]{Coshida2026}. We restate it with proof, in the form needed here: many copies are used in parallel, and other rows read the variables from outside. The two codewords $10$ and $01$ are interchanged relative to \cite{Coshida2026}, which has no effect on the argument.
+\item \emph{Constant-weight lists.} Lists of fixed-weight words built by reflection are classical; see \cite[Section~4]{Mutze2023}. We use a variant in which some sublists are shortened, and we are not aware of an earlier form of the separation property in Theorem~\ref{thm:G}.
+\item \emph{Binary expansion.} Building $\Z/m$ from the binary digits of $m$ by repeated doubling is a standard device in this area. It is used in \cite{Newman2018}, where part of the idea is credited to Speyer.
+\end{itemize}
+
+We have not found the lower bound in Theorem~\ref{thm:count}, Theorem~\ref{thm:T}, or Theorem~\ref{thm:G} in earlier work. Our search was limited, and we make no claim of priority. We know the online discussion of the counting problem only through \cite{Newman2022}.
+
+\subsection{Outline of the proof}
+
+Let $X$ be the join of the $(k-1)$-skeleton of a simplex on $s+1$ vertices with $a=24$ three-point sets. Its top cycle group has an explicit integral basis indexed by pairs $(S,w)$, where $S$ is a $k$-subset of $\{1,\dots,s\}$ and $w\in\{0,1\}^a$. If we delete a set $J$ of facets, the homology of the remaining complex in degrees $d$ and $d-1$ is the kernel and the cokernel of an integer matrix $E_J$ whose rows are indexed by $J$ (Section~\ref{sec:top}). We therefore choose $J$ so that $E_J$ is equivalent over $\Z$ to a diagonal matrix with entries $1,\dots,1,m_1,\dots,m_r$.
+
+For one fixed set $S$, the $2^a$ coordinates $(S,\cdot)$ suffice to impose a bounded number of short integer equations on a bounded number of variables (Section~\ref{sec:L}). We place variables $z,x,y$ and an equation $y=2x+\theta z$ at each set $S_1,S_2,\dots$ of a list of $k$-sets, where $\theta$ is a binary digit of some $m_j$. Facets of $X$ that contain the root vertex give rows involving all $S\supset U$ for a $(k-1)$-set $U$. For $U=S_i\cap S_{i+1}$ we use them to carry $z$ and $y$ from $S_i$ to $S_{i+1}$. Such a row also reads other sets containing $U$. The list is designed so that eight colors, and hence a bounded number of carrier variables, prevent interference (Sections~\ref{sec:G}--\ref{sec:nonint}). Along the digits of $m_j$ the last value is $y=m_jz$, and pinning it to zero creates the summand $\Z/m_j$ (Section~\ref{sec:diag}). Finally we enlarge the skeleton of $X$ to that of the full simplex without changing the homology (Section~\ref{sec:skeleton}). Since $a$ does not depend on $n$, the list may contain a constant proportion of $B_n$ digits.
+
+\section{Topological preliminaries}\label{sec:top}
+
+\subsection{Conventions}
+
+The vertices of each complex are totally ordered, and $[v_0,\dots,v_p]$ with $v_0<\dots<v_p$ denotes an oriented simplex. The augmented chain complex $\Ct_*$ has $\Ct_{-1}=\Z[\emptyset]$ and
+\[
+\partial[v_0,\dots,v_p]=\sum_{i=0}^p(-1)^i[v_0,\dots,\widehat{v_i},\dots,v_p].
+\]
+Put $Z_p=\ker\partial_p$; a complex of dimension $D$ has $\Ht_D=Z_D$. The coefficient of a simplex $\sigma$ in a chain $\zeta$ is written $\zeta(\sigma)$. For a statement $\mathcal P$, $[\mathcal P]$ is $1$ if $\mathcal P$ holds and $0$ otherwise. We write $[s]=\{1,\dots,s\}$ and $\binom{[s]}{k}$ for the set of its $k$-element subsets.
+
+\subsection{\texorpdfstring{The complex $X$}{The complex X}}
+
+Let $n\ge103$ and let $a,s,k,d$ be as in \eqref{eq:params}. The vertex set is
+\[
+\Omega=\Omega_0\sqcup A_1\sqcup\dots\sqcup A_a,\qquad\Omega_0=\{o,1,\dots,s\},\qquad A_i=\{0_i,1_i,2_i\},
+\]
+ordered by $o<1<\dots<s<A_1<\dots<A_a$ and $0_i<1_i<2_i$. We have $|\Omega|=s+1+3a=n$. The vertex $o$ is called the \emph{root} and the indices $1,\dots,a$ are called \emph{axes}. Let
+\[
+K=\{F\subseteq\Omega_0:|F|\le k\}
+\]
+be the full $(k-1)$-skeleton of the simplex on $\Omega_0$, and let $X$ be the join of $K$ with the discrete sets $A_1,\dots,A_a$. Thus a face of $X$ is the union of some $F\in K$ and a set containing at most one point of each $A_i$, and $\dim X=(k-1)+a=d$.
+
+A facet of $X$ is a pair $(F,c)$ with $F\subseteq\Omega_0$, $|F|=k$, and $c=(c_1,\dots,c_a)\in\{0,1,2\}^a$. The symbol $2$ is called the \emph{star} and is also written $*$; words $c\in\{0,1,*\}^a$ are called \emph{box words}. There are two kinds of facets:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{unrooted} facets $(S,c)$ with $S\in\binom{[s]}{k}$;
+\item \emph{rooted} facets $(oU,c)$, where $oU=\{o\}\cup U$ and $U\in\binom{[s]}{k-1}$.
+\end{itemize}
+Let $\st(c)$ be the number of stars in $c$ and
+\[
+\bx(c)=\{w\in\{0,1\}^a: w_i=c_i\text{ whenever }c_i\ne*\}.
+\]
+For $U\subset S$ with $|U|=k-1$, $|S|=k$ and $S\setminus U=\{x\}$ put
+\[
+\epsilon(U,S)=(-1)^{1+\#\{u\in U:u<x\}} .
+\]
+
+\subsection{A basis of the top cycles}
+
+\begin{lemma}\label{lem:cycle}
+A $d$-chain $\zeta=\sum_{(F,c)}\zeta(F,c)[F\cup c]$ of $X$ is a cycle if and only if
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item for each $c\in\{0,1,2\}^a$ the $(k-1)$-chain $\zeta_c=\sum_F\zeta(F,c)[F]$ of $K$ is a cycle, and
+\item $\sum_{c_i\in\{0,1,2\}}\zeta(F,c)=0$ for each $F$, each axis $i$, and each choice of $(c_{i'})_{i'\ne i}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The $(d-1)$-faces of $X$ are the $(G,c)$ with $|G|=k-1$ and the $(F,c\ax{\imath})$ with $|F|=k$, where $c\ax{\imath}$ is $c$ with the $i$-th coordinate omitted. In a facet $[F\cup c]$ the $k$ vertices of $F$ precede the $a$ vertices of $c$. Hence the coefficient of $\partial\zeta$ at $(G,c)$ is $\sum_{F\supset G}\pm\zeta(F,c)$, with the sign of $[G]$ in $\partial[F]$ computed in $K$. This is the coefficient of $\partial\zeta_c$ at $[G]$. The coefficient at $(F,c\ax{\imath})$ is $(-1)^{k+i-1}\sum_{c_i}\zeta(F,c)$.
+\end{proof}
+
+\begin{proposition}\label{prop:basis}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For $S\in\binom{[s]}{k}$,
+\[
+\partial[o,S]=[S]+\sum_{U\subset S,\ |U|=k-1}\epsilon(U,S)[oU],
+\]
+and $\{\partial[o,S]\}_S$ is a $\Z$-basis of $Z_{k-1}(K)$.
+\item For $S\in\binom{[s]}{k}$ and $w\in\{0,1\}^a$ define a $d$-chain by
+\[
+b_{S,w}(F,c)=\partial[o,S](F)\cdot\prod_{i=1}^a\bigl([c_i=w_i]-[c_i=2]\bigr).
+\]
+Then $\{b_{S,w}\}$ is a $\Z$-basis of $Z_d(X)$, and $\rank Z_d(X)=\binom sk2^a$.
+\item The map $\Theta:Z_d(X)\to\Z^{\binom{[s]}{k}\times\{0,1\}^a}$, $\zeta\mapsto(\zeta(S,w))_{S,w}$, is an isomorphism with $\Theta(b_{S,w})=e_{(S,w)}$. If $\zeta=\sum x_{S,w}b_{S,w}$, then
+\begin{align*}
+\zeta(S,c)&=(-1)^{\st(c)}\sum_{w\in\bx(c)}x_{S,w},\\
+\zeta(oU,c)&=(-1)^{\st(c)}\sum_{S\supset U,\ |S|=k}\epsilon(U,S)\sum_{w\in\bx(c)}x_{S,w}.
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $S=\{s_1<\dots<s_k\}$. Then $\partial[o,s_1,\dots,s_k]=[S]+\sum_{i=1}^k(-1)^i[o,S\setminus s_i]$. For $U=S\setminus s_i$ we have $\#\{u\in U:u<s_i\}=i-1$, so $(-1)^i=\epsilon(U,S)$. Since $[o,S]$ is a $k$-simplex of the full simplex on $\Omega_0$, its boundary is a cycle, and it is a chain of $K$. Consider $\nu:Z_{k-1}(K)\to\Z^{\binom{[s]}{k}}$, $\zeta\mapsto(\zeta(S))_S$. As $\nu(\partial[o,S])=e_S$, $\nu$ is surjective. If $\nu(\zeta)=0$, then $\zeta=\sum_Uc_U[oU]$, and the coefficient of $\partial\zeta$ at the unrooted face $[U]$ is $c_U$, because $[U']$ is the only face of $[oU']$ not containing $o$. So $c_U=0$ and $\nu$ is injective. Hence $\nu$ is an isomorphism and $\partial[o,S]=\nu^{-1}(e_S)$ form a basis.
+
+(b), (c) The chain $b_{S,w}$ satisfies the two conditions of Lemma~\ref{lem:cycle}: $(b_{S,w})_c$ is an integer multiple of $\partial[o,S]$, and $\sum_{c_i}([c_i=w_i]-[c_i=2])=1-1=0$. For $w'\in\{0,1\}^a$ we have $\prod_i[w'_i=w_i]=[w'=w]$, so $\Theta(b_{S,w})=e_{(S,w)}$ and $\Theta$ is surjective. Suppose $\Theta(\zeta)=0$. If $c$ has a star in position $i$, condition~(2) gives $\zeta(S,c)=-\sum_{c'_i\in\{0,1\}}\zeta(S,c')$, where $c'$ agrees with $c$ outside position $i$. By induction on the number of stars, $\zeta(S,c)=0$ for all $c$. Then each $\zeta_c$ is a cycle whose unrooted coefficients vanish, so $\zeta_c=0$ by (a). Thus $\Theta$ is injective. The formulas for the coefficients follow from the definition of $b_{S,w}$ and $\prod_i([c_i=w_i]-[c_i=2])=(-1)^{\st(c)}[w\in\bx(c)]$.
+\end{proof}
+
+We write $\cB=\binom{[s]}{k}\times\{0,1\}^a$ and identify $Z_d(X)$ with $\Z^{\cB}$. An element $(S,w)\in\cB$ is called an \emph{anchor} and $w$ its \emph{address}. The unrooted facets $(S,w)$ with $w\in\{0,1\}^a$, that is, those without stars, are called \emph{free facets}.
+
+\subsection{Homology below the top degree}
+
+\begin{proposition}\label{prop:low}
+$\Ht_i(X)=0$ for $i<d$.
+\end{proposition}
+\begin{proof}
+For $i\le k-1$ the group $\Ct_i(K)$ agrees with that of the simplex on $\Omega_0$, which is acyclic, so $\Ht_i(K)=0$ for $i\le k-2$. It suffices to prove the following and apply it $a$ times: if $Y$ is a nonempty complex with $\Ht_i(Y)=0$ for $i<q$ and $D=\{0,1,2\}$ is discrete, then $\Ht_i(Y*D)=0$ for $i<q+1$. The cones $C_\delta=Y*\{\delta\}$ are acyclic. Put $\Sigma=C_0\cup C_1$. As $C_0\cap C_1=Y$, the Mayer--Vietoris sequence gives $\Ht_i(\Sigma)\cong\Ht_{i-1}(Y)$. As $Y*D=\Sigma\cup C_2$ and $\Sigma\cap C_2=Y$, the sequence $\Ht_i(\Sigma)\to\Ht_i(Y*D)\to\Ht_{i-1}(Y)$ is exact, and both ends vanish for $i<q+1$.
+\end{proof}
+
+\subsection{Deleting facets}
+
+For a set $J$ of facets of $X$ let $T_J=X\setminus J$; only the facets in $J$ are removed, and all their proper faces are kept. Consider the evaluation map
+\[
+E_J:Z_d(X)\to\Z^J,\qquad\zeta\mapsto(\zeta(f))_{f\in J}.
+\]
+By Proposition~\ref{prop:basis}(c), with respect to the basis $\{b_{S,w}\}$ it is given by the matrix with rows $J$, columns $(S',w)\in\cB$, and entries
+\begin{equation}\label{eq:rows}
+\begin{aligned}
+(E_J)_{(S,c),(S',w)}&=(-1)^{\st(c)}[S'=S]\,[w\in\bx(c)],\\
+(E_J)_{(oU,c),(S',w)}&=(-1)^{\st(c)}[S'\supset U]\,\epsilon(U,S')\,[w\in\bx(c)].
+\end{aligned}
+\end{equation}
+We call it the \emph{evaluation matrix} of $J$.
+
+\begin{proposition}\label{prop:exact}
+For every $J$ we have $\Ht_i(T_J)=0$ for $i<d-1$, and
+\[
+\Ht_d(T_J)\cong\ker E_J,\qquad\Ht_{d-1}(T_J)\cong\coker E_J.
+\]
+\end{proposition}
+\begin{proof}
+$T_J$ and $X$ have the same chain groups in degrees at most $d-1$. For $i\le d-2$ the group $\Ht_i$ depends only on these, so $\Ht_i(T_J)=\Ht_i(X)=0$ by Proposition~\ref{prop:low}. Next, $\Ht_d(T_J)=Z_d(T_J)=\{\zeta\in Z_d(X):\zeta|_J=0\}=\ker E_J$. Since $Z_{d-1}(X)=\partial C_d(X)$ by Proposition~\ref{prop:low}, the surjection $\partial:C_d(X)\to Z_{d-1}(X)$ induces an isomorphism
+\[
+C_d(X)/(C_d(T_J)+Z_d(X))\cong Z_{d-1}(X)/\partial C_d(T_J)=\Ht_{d-1}(T_J).
+\]
+Finally $C_d(X)/C_d(T_J)=\Z^J$, and the image of $Z_d(X)$ in it is $\im E_J$.
+\end{proof}
+
+\section{Integer matrices}\label{sec:matrices}
+
+Two integer matrices $M,M'$ are \emph{equivalent}, written $M\sim M'$, if $M'=PMQ$ for matrices $P,Q$ that are invertible over $\Z$. Permuting rows or columns, changing signs of rows or columns, and adding an integer multiple of one row (column) to another preserve the equivalence class. Equivalent matrices have the same Smith normal form and isomorphic kernels and cokernels. An invertible integer matrix is called \emph{unimodular}, and $I$ denotes an identity matrix of the appropriate size.
+
+\begin{lemma}\label{lem:schur}
+If $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ and $A$ is square and unimodular, then $M\sim I\oplus(D-CA^{-1}B)$. In particular $M\sim I\oplus D$ if $B=0$ or $C=0$. The blocks may be formed by arbitrary subsets of the rows and columns.
+\end{lemma}
+\begin{proof}
+We have
+\[
+\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}M\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}=\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix},
+\]
+and $A\sim I$.
+\end{proof}
+
+The matrix $D-CA^{-1}B$ is obtained by solving the equations $Au+Bu'=0$ given by the rows of $A$ for $u=-A^{-1}Bu'$ and substituting the result into the remaining rows $Cu+Du'$. We compute in this form below.
+
+\begin{lemma}\label{lem:onerow}
+Let $M_0\in\Z^{(N-1)\times N}$, and suppose that deleting a certain column $c_0$ leaves a unimodular matrix. Then there is a unique $\xi\in\Z^N$ with $M_0\xi=0$ and $\xi_{c_0}=1$, and for every integer row vector $\varphi$
+\[
+\begin{pmatrix}M_0\\\varphi\end{pmatrix}\sim I_{N-1}\oplus(\varphi\xi).
+\]
+\end{lemma}
+\begin{proof}
+Let $M_0'$ be $M_0$ without column $c_0$, and let $m$ be that column. The remaining entries of $\xi$ are determined by $\xi'=-M_0'^{-1}m$. Adding $\xi_c$ times column $c$ to column $c_0$, for all $c\ne c_0$, turns column $c_0$ into $\binom{M_0\xi}{\varphi\xi}=\binom0{\varphi\xi}$. Now apply Lemma~\ref{lem:schur} with $A=M_0'$ and $B=0$.
+\end{proof}
+
+\section{Local integer equations}\label{sec:L}
+
+This section works with a single $k$-set $S$ and its cube of addresses $Q=\{0,1\}^a$. The construction is that of \cite[Lemma~10]{Coshida2026}. For a box word $c\in\{0,1,*\}^a$ let
+\[
+\rho_c(x)=(-1)^{\st(c)}\sum_{w\in\bx(c)}x_w\qquad(x\in\Z^Q).
+\]
+By \eqref{eq:rows}, the row of the unrooted facet $(S,c)$ equals $\rho_c$ on the columns of $S$ and vanishes on all other columns.
+
+\subsection{Addresses}
+
+Let $V,R,W\ge2$ be integers, let $e(t)=\ce{\log_2t}$, write $e_V=e(V)$, $e_R=e(R)$, $e_W=e(W)$, and put
+\begin{equation}\label{eq:a}
+a=e_V+2e_R+2e_W+2 .
+\end{equation}
+In this section $a$ is given by \eqref{eq:a}; the values used later give $a=24$. We divide an address into four fields and write $w=(\mathsf v,\mathsf r,\mathsf d,\mathsf t)$:
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+field & symbol & length & positions for $a=24$\\ \midrule
+variable & $\mathsf v$ & $e_V$ & $1$--$6$\\
+row & $\mathsf r$ & $1+2e_R$ & $7$--$19$\\
+slot & $\mathsf d$ & $2e_W$ & $20$--$23$\\
+last bit & $\mathsf t$ & $1$ & $24$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Box words are divided in the same way. We use the following words.
+\begin{itemize}[leftmargin=1.6em]
+\item $\bin_e(x)$ is the $e$-bit binary expansion of $x$, for $0\le x<2^e$, and $\pair_e(x)$ is the word of length $2e$ obtained from $\bin_e(x)$ by the replacements $1\mapsto10$ and $0\mapsto01$.
+\item The variable, row and slot addresses are $\bb_v=\bin_{e_V}(v)$ for $0\le v<V$, $\rr_i=1\,\pair_{e_R}(i)$ for $0\le i<R$, and $\dd_j=\pair_{e_W}(j)$ for $0\le j<W$.
+\item For a binary word $u$, $\dn u$ is the box word obtained by replacing each $1$ of $u$ by a star and keeping each $0$.
+\item The \emph{center} of the variable $v$ is the address $\gamma(v)=(\bb_v,0\cdots0,0\cdots0,1)$.
+\end{itemize}
+The maps $v\mapsto\bb_v$, $i\mapsto\rr_i$, $j\mapsto\dd_j$ are injective. For words of equal length, $u'\le u$ means the coordinatewise order with $0\le1$.
+
+\begin{lemma}\label{lem:antichain}
+If $\pair_e(x')\le\pair_e(x)$, then $x'=x$. Hence $\rr_{i'}\le\rr_i$ implies $i'=i$, and $\dd_{j'}\le\dd_j$ implies $j'=j$. Moreover $\rr_i\ne0\cdots0$.
+\end{lemma}
+\begin{proof}
+Each two-letter block of $\pair_e(\cdot)$ contains exactly one $1$. If $\pair_e(x')\le\pair_e(x)$, then in each block the $1$ of $x'$ sits at a position where $x$ also has a $1$, so the blocks agree. The word $\rr_i$ begins with $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:down}
+For binary words $u,u'$ of the same length, $u'\in\bx(\dn u)$ if and only if $u'\le u$.
+\end{lemma}
+\begin{proof}
+The word $\dn u$ leaves the positions with $u_p=1$ free and fixes the positions with $u_p=0$ to $0$.
+\end{proof}
+
+\subsection{Local systems}
+
+\begin{definition}\label{def:local}
+An \emph{admissible local system} $\cL$ with parameters $(V,R,W)$ consists of
+\begin{itemize}[leftmargin=1.6em]
+\item a set $\Lambda\subseteq\{0,\dots,V-1\}$ of \emph{live} variables;
+\item a set $I\subseteq\{0,\dots,R-1\}$ of row indices;
+\item for each $i\in I$ a nonempty list of terms $(\sigma_{i,0},v_{i,0}),\dots,(\sigma_{i,n_i-1},v_{i,n_i-1})$ with $1\le n_i\le W$, $\sigma_{i,j}\in\{+1,-1\}$ and $0\le v_{i,j}<V$. The same variable may occur several times, in one row or in several rows.
+\end{itemize}
+A pair $(i,j)$ with $i\in I$ and $0\le j<n_i$ is called a \emph{term}. The \emph{coefficient matrix} of $\cL$ is the $I\times\Lambda$ matrix
+\[
+L_{i,v}=\sum_{j:\,v_{i,j}=v}\sigma_{i,j}.
+\]
+Terms with $v_{i,j}\notin\Lambda$ do not contribute to $L$. There are no further restrictions.
+\end{definition}
+
+\begin{definition}\label{def:anchors}
+For a term $(i,j)$ let
+\[
+\omega^0(i,j)=(\bb_{v_{i,j}},\rr_i,\dd_j,0),\qquad\omega^1(i,j)=(\bb_{v_{i,j}},\rr_i,\dd_j,1),
+\]
+the second only if $\sigma_{i,j}=+1$. These addresses are called \emph{copies}. The set of \emph{active} addresses is $\cA=\cA_C\sqcup\cA_X$ with
+\[
+\cA_C=\{\gamma(v):v\in\Lambda\},\qquad\cA_X=\{\omega^0(i,j)\}\cup\{\omega^1(i,j):\sigma_{i,j}=+1\}.
+\]
+The elements of $\cA_X$ are called \emph{auxiliary}.
+\end{definition}
+
+\begin{definition}\label{def:boxes}
+The local system $\cL$ prescribes the following box words.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+name & condition & box word & role\\ \midrule
+$\pt(w)$ & $w\in Q\setminus\cA$ & $w$ (no star) & sets $x_w=0$\\
+$\Neg(i,j)$ & $\sigma_{i,j}=-1$ & $(\bb_{v_{i,j}},\dn{\rr_i},\dn{\dd_j},*)$ & defines a negative term\\
+$\Posa(i,j)$ & $\sigma_{i,j}=+1$ & $(\bb_{v_{i,j}},\dn{\rr_i},\dn{\dd_j},1)$ & first definition, positive term\\
+$\Posb(i,j)$ & $\sigma_{i,j}=+1$ & $(\bb_{v_{i,j}},\rr_i,\dd_j,*)$ & second definition, positive term\\
+$\Sum(i)$ & $i\in I$ & $(*\cdots*,\rr_i,*\cdots*,0)$ & sum of row $i$\\ \bottomrule
+\end{tabular}
+\end{center}
+The words $\Neg,\Posa,\Posb$ are called \emph{defining words}, and $\Def$ is the set of all of them.
+\end{definition}
+
+\begin{proposition}\label{prop:L1}
+The centers $\gamma(v)$, $0\le v<V$, and the copies $\omega^{\mathsf t}(i,j)$ are pairwise distinct. In particular $|\cA_C|=|\Lambda|$ and $|\cA_X|=|\Def|$, the number of negative terms plus twice the number of positive terms.
+\end{proposition}
+\begin{proof}
+The map $v\mapsto\bb_v$ is injective. The row field of a center is $0\cdots0$, and that of a copy is $\rr_i\ne0\cdots0$. For copies, the row field determines $i$, the slot field determines $j$, and the last bit determines $\mathsf t$.
+\end{proof}
+
+\begin{proposition}\label{prop:L2}
+The box words of Definition~\textup{\ref{def:boxes}} are pairwise distinct. The words $\Neg$, $\Posa$, $\Posb$ and $\Sum$ all contain a star, so they differ from every word without stars.
+\end{proposition}
+\begin{proof}
+The last symbol is $*$ for $\Neg$ and $\Posb$, $1$ for $\Posa$, and $0$ for $\Sum$. The words $\Neg$ and $\Posb$ are separated by the row field, since $\dn{\rr_i}$ begins with a star and $\rr_i$ has none. Within one type, injectivity of $u\mapsto\dn u$, $i\mapsto\rr_i$ and $j\mapsto\dd_j$ shows that the word determines $(i,j)$, or $i$ in the case of $\Sum$. The word $\Posa$ has a star at the start of its row field and $\Sum$ has stars in its slot field. The words $\pt(w)$ have distinct addresses.
+\end{proof}
+
+\begin{proposition}\label{prop:L3}
+Let $(i,j)$ be a term and $v=v_{i,j}$. Whenever the respective words are defined,
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\bx(\Neg(i,j))\cap\cA=\{\omega^0(i,j)\}\cup(\{\gamma(v)\}\cap\cA)$;
+\item $\bx(\Posa(i,j))\cap\cA=\{\omega^1(i,j)\}\cup(\{\gamma(v)\}\cap\cA)$;
+\item $\bx(\Posb(i,j))\cap\cA=\{\omega^0(i,j),\omega^1(i,j)\}$;
+\item $\bx(\Sum(i))\cap\cA=\{\omega^0(i,j'):0\le j'<n_i\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:down}, $w=(\mathsf v,\mathsf r,\mathsf d,\mathsf t)$ lies in $\bx(\Neg(i,j))$ if and only if $\mathsf v=\bb_v$, $\mathsf r\le\rr_i$ and $\mathsf d\le\dd_j$. A center $\gamma(v')$ satisfies this only if $\bb_{v'}=\bb_v$, that is $v'=v$, and then it does, because its row and slot fields are zero. A copy $\omega^{\mathsf t}(i',j')$ satisfies it only if $\rr_{i'}\le\rr_i$ and $\dd_{j'}\le\dd_j$, so $(i',j')=(i,j)$ by Lemma~\ref{lem:antichain}. The term is negative, so its only copy is $\omega^0(i,j)$. This proves (1). In (2) the additional condition $\mathsf t=1$ keeps $\gamma(v)$ and $\omega^1(i,j)$ and excludes $\omega^0(i,j)$. The box in (3) consists of the two addresses $(\bb_v,\rr_i,\dd_j,0)$ and $(\bb_v,\rr_i,\dd_j,1)$, both of which are copies since the term is positive. In (4) the conditions are $\mathsf r=\rr_i$ and $\mathsf t=0$. Centers are excluded because $0\cdots0\ne\rr_i$. A copy $\omega^{\mathsf t}(i',j')$ satisfies the conditions only if $i'=i$ and $\mathsf t=0$, and all $\omega^0(i,j')$ do.
+\end{proof}
+
+Proposition~\ref{prop:L3} says that no unintended address enters a box. In particular, two occurrences of the same variable in one row, as in $y=x+x+\theta z$, are kept apart by their slot addresses.
+
+\subsection{Elimination}
+
+Put $\eta_-=(-1)^{e_R+e_W+2}$, $\eta_+=(-1)^{e_R+e_W+1}$ and $\eta_\Sigma=(-1)^{e_V+2e_W}=(-1)^{e_V}$.
+
+\begin{proposition}\label{prop:L4}
+Let $x\in\Z^Q$ vanish on $Q\setminus\cA$. Write $\bar x_v=x_{\gamma(v)}$ for $v\in\Lambda$ and $\bar x_v=0$ for $v\notin\Lambda$. Then
+\begin{align*}
+\rho_{\Neg(i,j)}(x)&=\eta_-(\bar x_{v_{i,j}}+x_{\omega^0(i,j)}),&
+\rho_{\Posa(i,j)}(x)&=\eta_+(\bar x_{v_{i,j}}+x_{\omega^1(i,j)}),\\
+\rho_{\Posb(i,j)}(x)&=-(x_{\omega^0(i,j)}+x_{\omega^1(i,j)}),&
+\rho_{\Sum(i)}(x)&=\eta_\Sigma\sum_{j'<n_i}x_{\omega^0(i,j')}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Combine Proposition~\ref{prop:L3} with the numbers of stars $\st(\Neg)=(1+e_R)+e_W+1$, $\st(\Posa)=1+e_R+e_W$, $\st(\Posb)=1$ and $\st(\Sum)=e_V+2e_W$.
+\end{proof}
+
+\begin{proposition}\label{prop:L5}
+The square matrix with rows $\Def$ and columns $\cA_X$ is a direct sum of blocks, one for each term: for a negative term the $1\times1$ block $(\eta_-)$, and for a positive term, with rows $\Posa,\Posb$ and columns $\omega^1,\omega^0$, the block $\begin{pmatrix}\eta_+&0\\-1&-1\end{pmatrix}$. In particular it is unimodular. If all defining rows are set to zero, the unique solution for the auxiliary variables is
+\begin{equation}\label{eq:aux}
+x_{\omega^1(i,j)}=-\bar x_{v_{i,j}}\ (\sigma_{i,j}=+1),\qquad x_{\omega^0(i,j)}=\sigma_{i,j}\,\bar x_{v_{i,j}}\ (\text{all terms}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:L4} a defining row involves no auxiliary variables except the copies of its own term. For a negative term, $\bar x+x_{\omega^0}=0$. For a positive term, $\bar x+x_{\omega^1}=0$ and $x_{\omega^0}+x_{\omega^1}=0$, so $x_{\omega^0}=-x_{\omega^1}=\bar x$.
+\end{proof}
+
+\begin{theorem}\label{thm:L}
+Let $V,R,W\ge2$, let $a$ be as in \eqref{eq:a}, and let $\cL$ be an admissible local system. Let $M$ be an integer matrix whose column set $\mathcal C$ contains $Q$ and whose rows are the following:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for each $w\in Q\setminus\cA$ the unit row $e_w$;
+\item for each $c\in\Def$ the row $\rho_c$, extended by $0$ to $\mathcal C\setminus Q$;
+\item for each $i\in I$ the row $\rho_{\Sum(i)}$, extended by $0$ to $\mathcal C\setminus Q$;
+\item any number of \emph{external} rows, that is, integer rows whose entries in the auxiliary columns $\cA_X$ are $0$.
+\end{enumerate}
+Then $M\sim I_{|Q|-|\Lambda|}\oplus M_{\mathrm{red}}$, where $M_{\mathrm{red}}$ has columns $\cA_C\sqcup(\mathcal C\setminus Q)$ and the following rows:
+\begin{itemize}[leftmargin=1.6em]
+\item for each $i\in I$ the $i$-th row of $\eta_\Sigma L$ on $\cA_C$, with entries $0$ on $\mathcal C\setminus Q$;
+\item each external row restricted to $\cA_C\sqcup(\mathcal C\setminus Q)$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The rows (i) form an identity matrix on the columns $Q\setminus\cA$ and vanish on all other columns. By Lemma~\ref{lem:schur} with $B=0$, $M\sim I_{|Q\setminus\cA|}\oplus M^{(1)}$, where $M^{(1)}$ arises from $M$ by omitting the rows (i) and the columns $Q\setminus\cA$; the remaining entries are unchanged.
+
+In $M^{(1)}$ the block with rows (ii) and columns $\cA_X$ is unimodular by Proposition~\ref{prop:L5}. By Lemma~\ref{lem:schur}, $M^{(1)}\sim I_{|\cA_X|}\oplus M_{\mathrm{red}}$, where $M_{\mathrm{red}}$ is obtained by substituting \eqref{eq:aux} into the remaining rows. By Proposition~\ref{prop:L4} the row $\rho_{\Sum(i)}$ involves auxiliary variables only, and it becomes
+\[
+\eta_\Sigma\sum_{j<n_i}\sigma_{i,j}\bar x_{v_{i,j}}=\eta_\Sigma\sum_{v\in\Lambda}L_{i,v}\,x_{\gamma(v)}.
+\]
+External rows have no entries in $\cA_X$ and are unchanged. Finally $|Q\setminus\cA|+|\cA_X|=|Q|-|\Lambda|$.
+\end{proof}
+
+\begin{remark}\label{rem:readout}
+The address $\gamma(v)$ depends only on $v$ and $(V,R,W)$, not on the equations of $\cL$, and by Proposition~\ref{prop:L1} it is never auxiliary, for any admissible local system. Hence a row that reads only anchors at centers is external for all of them.
+\end{remark}
+
+For $V=35$, $R=35$ and $W=4$ we have $e_V=6$, $e_R=6$, $e_W=2$ and $a=6+12+4+2=24$. So with $24$ axes Theorem~\ref{thm:L} applies to every admissible local system with $35$ variables, at most $35$ rows, and at most $4$ terms per row.
+
+\section{A list of words of constant weight}\label{sec:G}
+
+\subsection{\texorpdfstring{The list $P(j,h)$}{The list P(j,h)}}
+
+For $j\ge1$ and $0\le h\le j$ we define a list $P(j,h)$ of binary words of length $j$ and weight $h$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $h=0$ or $h=j$, it consists of the single word $0^j$ or $1^j$.
+\item If $h=1<j$, it consists of the two words $0^{j-1}1$, $10^{j-1}$, in this order.
+\item If $2\le h<j$, then $P(j,h)=0\,P(j-1,h)\,\Vert\,1\,\rev P(j-1,h-1)$.
+\end{itemize}
+Here $\Vert$ is concatenation of lists, $\rev$ reverses a list, and $0\,P$ means that each word of $P$ is preceded by the letter $0$. If the case $h=1<j$ were also treated by the recursion, we would obtain a full list of all words of weight $h$ by reflection. We shorten it to its two end words.
+
+\begin{lemma}\label{lem:ends}
+If $0<h<j$, the first word of $P(j,h)$ is $0^{j-h}1^h$ and the last word is $1\,0^{j-h}1^{h-1}$.
+\end{lemma}
+\begin{proof}
+For $h=1$ this is the definition. Let $h\ge2$. The first word is $0$ followed by the first word of $P(j-1,h)$, which is $0^{j-1-h}1^h$ by induction if $h<j-1$ and $1^h$ if $h=j-1$. The last word is $1$ followed by the first word of $P(j-1,h-1)$, that is, $1\,0^{j-h}1^{h-1}$, since $0<h-1<j-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:words}
+The words of $P(j,h)$ are pairwise distinct, and every word of length $j$ and weight $h$ that ends in $1$ occurs in $P(j,h)$. Hence $P(j,h)$ has at least $\binom{j-1}{h-1}$ words if $h\ge1$.
+\end{lemma}
+\begin{proof}
+We use induction on $j$. The cases without recursion are clear; for $h=1<j$ the only word ending in $1$ is $0^{j-1}1$. Let $2\le h<j$. The two sublists have different first letters, and each consists of distinct words by induction. Let $u$ end in $1$. If $u=0u'$, then $u'$ has length $j-1$, weight $h$ and ends in $1$, so it occurs in $P(j-1,h)$. If $u=1u'$, then $u'$ has length $j-1$, weight $h-1\ge1$ and ends in $1$, so it occurs in $P(j-1,h-1)$.
+\end{proof}
+
+\subsection{Edges}
+
+From now on fix $2\le k<s$ and write $P(s,k)=(S_1,S_2,\dots,S_\mu)$. By Lemma~\ref{lem:words}, $\mu\ge\binom{s-1}{k-1}$ and the $S_i$ are distinct. We identify a word with the subset of $[s]$ consisting of the positions of its ones. For $1\le i<\mu$ the pair $\{S_i,S_{i+1}\}$ is called the \emph{edge} $i$, and $U_i=S_i\cap S_{i+1}$.
+
+The recursion defines a tree whose nodes are triples $(p,j,h)$ with $p\in\{0,1\}^{s-j}$. The root is $(\emptyset,s,k)$. A node with $2\le h<j$ is \emph{internal} and has the children $(p0,j-1,h)$ and $(p1,j-1,h-1)$; all other nodes are leaves. The node $(p,j,h)$ corresponds to the block of words $p\cdot P(j,h)$.
+
+\begin{lemma}\label{lem:nodes}
+Every node satisfies $1\le h\le j$. A leaf has $h=j$ or $h=1<j$. If $(p,j,1)$ is a leaf with $j\ge2$, which we call a \emph{short leaf}, then $p$ is nonempty and ends in $1$.
+\end{lemma}
+\begin{proof}
+The root satisfies $2\le k<s$. The children of an internal node are $(p0,j-1,h)$ with $2\le h\le j-1$ and $(p1,j-1,h-1)$ with $1\le h-1<j-1$. So $1\le h\le j$ persists. A short leaf is not the root, since $k\ge2$, and not a first child, since first children have $h\ge2$. So it is the second child $(p'1,j'-1,1)$ of an internal node $(p',j',2)$, with $j=j'-1$, and $p=p'1$.
+\end{proof}
+
+\begin{lemma}\label{lem:edges}
+Each edge of $P(s,k)$ arises from exactly one node and is of exactly one of the following two types.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Junction edges}, one for each internal node $(p,j,h)$. With $z=j-h\ge1$ and $t=h-2\ge0$, the edge is $\{A,B\}$ with
+\[
+A=p\,01\,0^{z-1}1^{t+1},\qquad B=p\,11\,0^z1^t,\qquad A\cap B=U=p\,01\,0^z1^t .
+\]
+\item \emph{Short edges}, one for each short leaf $(p,j,1)$. The edge is $\{A,B\}$ with
+\[
+A=p\,0^{j-1}1,\qquad B=p\,1\,0^{j-1},\qquad A\cap B=U=p\,0^j .
+\]
+\end{itemize}
+In both cases $|U|=k-1$.
+\end{lemma}
+\begin{proof}
+Let $\cE(\mathcal P)$ be the set of unordered pairs of neighbors in a list $\mathcal P$. Since $\cE(\rev\mathcal P)=\cE(\mathcal P)$ and the first word of $\rev\mathcal P$ is the last word of $\mathcal P$,
+\[
+\cE(\mathcal P_1\Vert\rev\mathcal P_2)=\cE(\mathcal P_1)\sqcup\cE(\mathcal P_2)\sqcup\bigl\{\{\text{last word of }\mathcal P_1,\ \text{last word of }\mathcal P_2\}\bigr\}.
+\]
+By induction along the tree, $\cE(P(s,k))$ is the disjoint union of one junction pair for each internal node and one pair for each short leaf. As the words are distinct, pairs correspond bijectively to positions $i$. The junction pair of $(p,j,h)$ consists of $A=p\,0\,(\text{last word of }P(j-1,h))$ and $B=p\,1\,(\text{last word of }P(j-1,h-1))$. By Lemma~\ref{lem:ends} the last word of $P(j-1,h)$ is $1\,0^{j-1-h}1^{h-1}$ if $h<j-1$ and $1^h$ if $h=j-1$; both equal $1\,0^{z-1}1^{t+1}$. The last word of $P(j-1,h-1)$ is $1\,0^z1^t$, because $0<h-1<j-1$. Writing $A=p\,0\,1\,0^{z-1}\,1\,1^t$ and $B=p\,1\,1\,0^{z-1}\,0\,1^t$ we see that the intersection is $U$. For short leaves the claim is the definition.
+\end{proof}
+
+\subsection{Colors}
+
+\begin{definition}\label{def:color}
+The \emph{color} of a junction edge is $(\mathrm J,\ t\bmod3,\ z\bmod2)$, and that of a short edge is $(\mathrm S,\ j\bmod2)$. This gives $6+2=8$ colors, numbered $0,\dots,7$, and $\col(i)$ denotes the color of edge $i$. The \emph{kind} of edge $i$ is $\kappa(i)=2\col(i)+(i\bmod2)\in\{0,\dots,15\}$.
+\end{definition}
+
+\begin{theorem}\label{thm:G}
+Let $2\le k<s$. Let $\{A,B\}$ be an edge of $P(s,k)$ with $U=A\cap B$, and let $S$ be an endpoint of an edge of the same color. If $S\supseteq U$, then $S\in\{A,B\}$.
+\end{theorem}
+\begin{proof}
+Since $|S|=|U|+1$, the word $S$ arises from $U$ by changing one $0$, at position $q$ say, to $1$. We assume $S\notin\{A,B\}$ and show that $S$ is not an endpoint of an edge of the same color. Junction edges and short edges have different colors, so we need to compare only edges of the same type. Let $\tr(S)$ be the number of consecutive ones at the end of $S$.
+
+\emph{Junction edges.} Let $U=p\,01\,0^z1^t$. Count positions after the prefix $p$ as $1,\dots,j$. Position $1$ is $0$, position $2$ is $1$, positions $3,\dots,z+2$ are $0$, and the last $t$ positions are $1$. If $q$ is position $1$, then $S=B$; if $q$ is position $z+2$, then $S=A$. So either (c) $q$ is one of the positions $3,\dots,z+1$, which requires $z\ge2$, or (d) $q$ lies in $p$. In both cases the $0$ at position $z+2$ remains, and $\tr(S)=t$. Suppose $S$ is an endpoint of a junction edge with parameters $p',z',t'$, where $t'\equiv t\pmod3$ and $z'\equiv z\pmod2$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $S=A'=p'\,01\,0^{z'-1}1^{t'+1}$, then $\tr(S)$ is $t'+1$ for $z'\ge2$ and $t'+2$ for $z'=1$. So $t-t'\in\{1,2\}$, contradicting $t'\equiv t\pmod3$.
+\item If $S=B'=p'\,11\,0^{z'}1^{t'}$, then $t'=\tr(S)=t$. In $B'$ the maximal run of zeros just before the final $1^t$ has length exactly $z'\ge1$ and is preceded by the letters $11$.
+\begin{itemize}
+\item In case (d), $S=p^+\,01\,0^z1^t$, and the run is preceded by $01$, a contradiction.
+\item In case (c), $S=p\,01\,0^{q-3}\,1\,0^{z+2-q}1^t$. The run has length $z+2-q\ge1$ and is preceded by the $1$ at position $q$. If $q\ge4$, position $q-1$ is $0$, so the run is preceded by $01$, a contradiction. If $q=3$, the run is preceded by $11$, but its length is $z-1$. So $z'=z-1\not\equiv z\pmod2$, a contradiction.
+\end{itemize}
+\end{itemize}
+
+\emph{Short edges.} Let $U=p\,0^j$, where $p$ ends in $1$ and $j\ge2$ by Lemma~\ref{lem:nodes}. If $q$ is the first position of $0^j$, then $S=B$; if it is the last, then $S=A$. So either (c) $q$ is one of the inner positions $2,\dots,j-1$ of $0^j$, which requires $j\ge3$, or (d) $q$ lies in $p$. In both cases $S$ ends in $0$. Suppose $S$ is an endpoint of a short edge with parameters $p',j'$, where $j'\equiv j\pmod2$ and $p'$ ends in $1$.
+\begin{itemize}[leftmargin=1.6em]
+\item $S=A'=p'\,0^{j'-1}1$ is impossible, since $A'$ ends in $1$.
+\item If $S=B'=p'\,1\,0^{j'-1}$, the final run of zeros has length exactly $j'-1\ge1$ and is preceded by $11$, because $p'$ ends in $1$.
+\begin{itemize}
+\item In case (c), $S=p\,0^{q-1}\,1\,0^{j-q}$, and the final run is preceded by $01$, a contradiction.
+\item In case (d), $S=p^+\,0^j$, where $p^+$ still ends in $1$. The final run has length exactly $j$. So $j'-1=j$ and $j'\not\equiv j\pmod2$, a contradiction.\qedhere
+\end{itemize}
+\end{itemize}
+\end{proof}
+
+\begin{corollary}\label{cor:G}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $i\ne i'$ have the same color, then $U_i\ne U_{i'}$.
+\item If $i\ne i'$ have the same kind, then $\{S_i,S_{i+1}\}\cap\{S_{i'},S_{i'+1}\}=\emptyset$.
+\item The only edges with endpoint $S_i$ are $i-1$ and $i$ (where these exist), and their kinds differ.
+\item Let $\kappa$ be the kind of edge $i$. If $S\supseteq U_i$ and $S$ is an endpoint of some edge of kind $\kappa$, then $S\in\{S_i,S_{i+1}\}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) If $U_i=U_{i'}$, then $S_{i'}$ and $S_{i'+1}$ contain $U_i$ and are endpoints of the edge $i'$ of the same color. By Theorem~\ref{thm:G}, $\{S_{i'},S_{i'+1}\}=\{S_i,S_{i+1}\}$, and $i=i'$ since the words are distinct. (b) Equal kinds force $i\equiv i'\pmod2$, so $|i-i'|\ge2$ and the four words are distinct. (c) As the words are distinct, only the edges $i-1$ and $i$ contain $S_i$, and they have different parity. (d) Equal kinds have equal colors, so Theorem~\ref{thm:G} applies.
+\end{proof}
+
+\begin{example}\label{ex:52}
+The list $P(5,2)$ consists of the seven words
+\[
+00011,\ 00110,\ 00101,\ 01100,\ 01001,\ 11000,\ 10001 .
+\]
+Its first edge is a junction edge from the node $(00,3,2)$ with $z=1$, $t=0$ and $U_1=00010$. The only other edge of the same color is $\{01001,11000\}$, from the root, with $z=3$ and $t=0$. Neither of its endpoints contains $U_1$, as Theorem~\ref{thm:G} predicts.
+\end{example}
+
+\section{The set of deleted facets}\label{sec:J}
+
+From now on $n\ge103$ and $a,s,k,d$ are given by \eqref{eq:params}; by Lemma~\ref{lem:103} we have $2\le k<s$. Let $m_1,\dots,m_r\ge2$ satisfy \eqref{eq:capacity}, let $\ell_j=\ell(m_j)\ge2$ and $N=\sum_j\ell_j$. Then $N\le\binom{s-1}{k-1}\le\mu$.
+
+\subsection{Intervals and digits}
+
+Let $\alpha_1=1$, $\beta_j=\alpha_j+\ell_j-1$, $\alpha_{j+1}=\beta_j+1$ and $I_j=\{\alpha_j,\dots,\beta_j\}$, so that $\{1,\dots,N\}=I_1\sqcup\dots\sqcup I_r$.
+\begin{itemize}[leftmargin=1.6em]
+\item The sets $S_i$ with $i\le N$ are called \emph{used}. All other elements of $\binom{[s]}{k}$, including those not in the list, are \emph{unused}.
+\item An edge $i$ is \emph{used} if $i$ and $i+1$ lie in the same interval. The edges $\beta_j$ between intervals and the edges $i\ge N$ are not used.
+\item For $i\in I_j$ let $\theta_i\in\{0,1\}$ be the $(i-\alpha_j+1)$-st binary digit of $m_j$, counted from the most significant one. Thus $m_j=\sum_{q=1}^{\ell_j}\theta_{\alpha_j+q-1}2^{\ell_j-q}$ and $\theta_{\alpha_j}=1$.
+\end{itemize}
+
+\subsection{The local systems}
+
+We use the parameters $V=35$, $R=35$, $W=4$, for which $a=24$. The $35$ variables are
+\[
+z=0,\qquad x=1,\qquad y=2,\qquad\tau_{\kappa,\nu}=3+2\kappa+\nu\quad(\kappa\in\{0,\dots,15\},\ \nu\in\{0,1\}).
+\]
+The variables $\tau_{\kappa,\nu}$ are called \emph{carriers}. Row $0$ is the update row and row $1+2\kappa+\nu$ defines the carrier $\tau_{\kappa,\nu}$.
+
+\begin{definition}\label{def:Li}
+For a used edge $i'$ let $\varepsilon_{i'}=\epsilon(U_{i'},S_{i'})$ and $\varepsilon'_{i'}=\epsilon(U_{i'},S_{i'+1})$. The local system $\cL_i$ of a used set $S_i$ is as follows.
+\begin{itemize}[leftmargin=1.6em]
+\item $\Lambda_i=\{z,x,y\}\cup\{\tau_{\kappa(i'),\nu}:i'\in\{i-1,i\}\text{ is a used edge},\ \nu\in\{0,1\}\}$.
+\item Row $0$ has the terms $(+,y),(-,x),(-,x)$ and, if $\theta_i=1$, also $(-,z)$. It represents $y-x-x-\theta_iz$.
+\item If edge $i$ is used and $\kappa=\kappa(i)$, there are the rows
+\begin{align*}
+1+2\kappa:&\quad(+,\tau_{\kappa,0}),(-\varepsilon_i,z),&&\text{representing }\tau_{\kappa,0}-\varepsilon_iz,\\
+2+2\kappa:&\quad(+,\tau_{\kappa,1}),(-\varepsilon_i,y),&&\text{representing }\tau_{\kappa,1}-\varepsilon_iy.
+\end{align*}
+\item If edge $i-1$ is used and $\kappa=\kappa(i-1)$, there are the rows
+\begin{align*}
+1+2\kappa:&\quad(+,\tau_{\kappa,0}),(+\varepsilon'_{i-1},z),&&\text{representing }\tau_{\kappa,0}+\varepsilon'_{i-1}z,\\
+2+2\kappa:&\quad(+,\tau_{\kappa,1}),(+\varepsilon'_{i-1},x),&&\text{representing }\tau_{\kappa,1}+\varepsilon'_{i-1}x.
+\end{align*}
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:Li}
+$\cL_i$ is an admissible local system with parameters $(35,35,4)$. Let $\deg(i)\in\{0,1,2\}$ be the number of used edges with endpoint $S_i$. Then $|\Lambda_i|=3+2\deg(i)$, and $\cL_i$ has $1+2\deg(i)$ rows.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:G}(c), $\kappa(i-1)\ne\kappa(i)$. So the row indices $\{1+2\kappa,2+2\kappa\}$ and the variables $\{\tau_{\kappa,0},\tau_{\kappa,1}\}$ belonging to the two edges are disjoint, and each row index is used at most once. The rows are nonempty with at most $4$ terms, the variables are less than $35$, and the row indices are less than $33$.
+\end{proof}
+
+\subsection{\texorpdfstring{Definition of $J$}{Definition of J}}
+
+\begin{definition}\label{def:J}
+Fix $\Xi\subseteq\{1,\dots,r\}$; the basic case is $\Xi=\emptyset$. The set $J=J^\Xi$ consists of the following facets of $X$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $J_\pt$: the free facets $(S,w)$ for all unused $S$ and all $w\in Q$, and the free facets $(S_i,w)$ for used $S_i$ and $w\in Q\setminus\cA_i$, where $\cA_i$ is the set of active addresses of $\cL_i$.
+\item $J_{\mathrm{def}}$: the facets $(S_i,c)$ for used $S_i$ and all defining words $c$ of $\cL_i$.
+\item $J_{\mathrm{row}}$: the facets $(S_i,\Sum(\iota))$ for used $S_i$ and all row indices $\iota$ of $\cL_i$.
+\item $J_{\mathrm{root}}$: the rooted facets $(oU_i,\gamma(\tau_{\kappa(i),\nu}))$ for all used edges $i$ and $\nu\in\{0,1\}$.
+\item $J_{\mathrm{pin}}$: for each $j$ the free facet $(S_{\alpha_j},\gamma(x))$ and, in addition, $(S_{\beta_j},\gamma(y))$ if $j\notin\Xi$, or $(S_{\alpha_j},\gamma(z))$ if $j\in\Xi$.
+\end{enumerate}
+\end{definition}
+
+The sets $J^\Xi$ and $J^\emptyset$ differ only in that, for each $j\in\Xi$, the free facet $(S_{\beta_j},\gamma(y))$ is replaced by $(S_{\alpha_j},\gamma(z))$.
+
+\section{Absence of interference}\label{sec:nonint}
+
+Theorem~\ref{thm:G} is a statement about the list of words. We now check that the equations placed on it do not interfere.
+
+\begin{proposition}\label{prop:carrier}
+Let $S_i$ be used. If $\tau_{\kappa,\nu}\in\Lambda_i$, then $S_i$ is an endpoint of a used edge of kind $\kappa$, and this edge is unique. Hence each live carrier at $S_i$ has exactly one defining row in $\cL_i$.
+\end{proposition}
+\begin{proof}
+This follows from Definition~\ref{def:Li} and Corollary~\ref{cor:G}(c).
+\end{proof}
+
+\begin{proposition}\label{prop:root}
+Let $i$ be a used edge, $\nu\in\{0,1\}$ and $\kappa=\kappa(i)$. The row of the rooted facet $(oU_i,\gamma(\tau_{\kappa,\nu}))$ has the entry
+\[
+\epsilon(U_i,S)\,[S\supset U_i]\,[w=\gamma(\tau_{\kappa,\nu})]
+\]
+in column $(S,w)\in\cB$. Among its nonzero entries, only those in the columns $(S_i,\gamma(\tau_{\kappa,\nu}))$ and $(S_{i+1},\gamma(\tau_{\kappa,\nu}))$ lie in columns whose free facet does not belong to $J_\pt$. They are $\varepsilon_i$ and $\varepsilon'_i$. The row vanishes in every auxiliary column of every used set.
+\end{proposition}
+\begin{proof}
+The formula is \eqref{eq:rows} for a word without stars. Let $S\supset U_i$. If $S$ is unused, all free facets $(S,w)$ belong to $J_\pt$. Let $S=S_{i'}$ be used. The address $\gamma(\tau_{\kappa,\nu})$ is that of a center, so it is not auxiliary by Proposition~\ref{prop:L1}. It lies in $\cA_{i'}$ only if $\tau_{\kappa,\nu}\in\Lambda_{i'}$, and then $S_{i'}$ is an endpoint of an edge of kind $\kappa$ by Proposition~\ref{prop:carrier}. By Corollary~\ref{cor:G}(d), $S_{i'}\in\{S_i,S_{i+1}\}$. Conversely, $\tau_{\kappa,\nu}$ is live at $S_i$ and at $S_{i+1}$.
+\end{proof}
+
+Corollary~\ref{cor:G}(d) concerns the whole list. So Proposition~\ref{prop:root} also excludes contributions from sets $S_{i'}\supset U_i$ that belong to the interval of another summand.
+
+\begin{proposition}\label{prop:distinct}
+The facets listed in Definition~\textup{\ref{def:J}} are pairwise distinct.
+\end{proposition}
+\begin{proof}
+Rooted and unrooted facets differ. If two facets in $J_{\mathrm{root}}$ given by $(i,\nu)$ and $(i',\nu')$ coincide, then $U_i=U_{i'}$, $\kappa(i)=\kappa(i')$ and $\nu=\nu'$, because $\gamma$ is injective; so $i=i'$ by Corollary~\ref{cor:G}(a). Unrooted facets with different $S$ differ. For one used set $S_i$, the facets in $J_\pt$ have addresses in $Q\setminus\cA_i$. Those in $J_{\mathrm{pin}}$ have the distinct addresses $\gamma(x),\gamma(y),\gamma(z)$, which lie in $\cA_i$. Those in $J_{\mathrm{def}}$ and $J_{\mathrm{row}}$ contain stars and are distinct by Proposition~\ref{prop:L2}.
+\end{proof}
+
+\begin{proposition}\label{prop:square}
+$|J^\Xi|=\binom sk2^a=|\cB|$. Thus $E_J$ is a square matrix.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:distinct} there are no repetitions. Each unused set contributes $2^a$ facets. A used set $S_i$ contributes to $J_\pt\cup J_{\mathrm{def}}\cup J_{\mathrm{row}}$
+\[
+(2^a-|\cA_i|)+|\Def_i|+(1+2\deg(i))=2^a-(3+2\deg(i))+(1+2\deg(i))=2^a-2
+\]
+facets, since $|\cA_i|=|\Lambda_i|+|\Def_i|$ by Proposition~\ref{prop:L1}, and by Lemma~\ref{lem:Li}. The $N$ used sets therefore leave a deficit of $2N$. There are $\sum_j(\ell_j-1)=N-r$ used edges, so $|J_{\mathrm{root}}|=2(N-r)$, and $|J_{\mathrm{pin}}|=2r$. Together these make up $2N$.
+\end{proof}
+
+\begin{proposition}\label{prop:external}
+Let $S_i$ be used. Among the rows of $E_J$, only those of the facets of $J_\pt$, $J_{\mathrm{def}}$ and $J_{\mathrm{row}}$ at $S_i$ can have nonzero entries in the auxiliary columns of $S_i$.
+\end{proposition}
+\begin{proof}
+Unrooted facets at other sets have zero entries in all columns of $S_i$. For rooted facets see Proposition~\ref{prop:root}. The facets of $J_{\mathrm{pin}}$ at $S_i$ give unit rows at centers, which are not auxiliary by Proposition~\ref{prop:L1}.
+\end{proof}
+
+\section{Diagonalization over the integers}\label{sec:diag}
+
+\begin{theorem}\label{thm:diag}
+For $J=J^\Xi$ the matrix $E_J$ is square and
+\[
+E_J\sim I\oplus\bigoplus_{j\notin\Xi}(m_j).
+\]
+Hence $\ker E_J=0$ and $\coker E_J\cong\bigoplus_{j\notin\Xi}\Z/m_j$.
+\end{theorem}
+\begin{proof}
+The matrix is square by Proposition~\ref{prop:square}, and its entries are given by \eqref{eq:rows}.
+
+\emph{Step 1: unit rows.} The rows of $J_\pt$ are the unit vectors $e_{(S,w)}$. By Lemma~\ref{lem:schur} with $B=0$, $E_J\sim I\oplus M^{(1)}$, where $M^{(1)}$ is obtained by omitting the rows of $J_\pt$ and the corresponding columns. The remaining columns are $\bigsqcup_{i\le N}\{S_i\}\times\cA_i$.
+
+\emph{Step 2: auxiliary anchors.} The block with rows $J_{\mathrm{def}}$ and columns $\bigsqcup_i\{S_i\}\times\cA_{X,i}$ is the direct sum over $i$ of the matrices of Proposition~\ref{prop:L5}, so it is unimodular. By Proposition~\ref{prop:external} the rows of $J_{\mathrm{root}}$ and $J_{\mathrm{pin}}$ vanish in these columns. We apply Theorem~\ref{thm:L} to each used set; the rows belonging to other sets and the rows of $J_{\mathrm{root}}$ and $J_{\mathrm{pin}}$ are external. We obtain $E_J\sim I\oplus M^{(2)}$, where the columns of $M^{(2)}$ are the live centers $(S_i,\gamma(u))$ with $i\le N$ and $u\in\Lambda_i$. Here $\eta_\Sigma=+1$, because $e_V=6$. Denote the variables at the centers of $z,x,y$ by $z_i,x_i,y_i$, and for a used edge $i$ let
+\[
+t^-_{i,\nu}\ \text{ at }\ (S_i,\gamma(\tau_{\kappa(i),\nu})),\qquad t^+_{i,\nu}\ \text{ at }\ (S_{i+1},\gamma(\tau_{\kappa(i),\nu})).
+\]
+Then the rows of $M^{(2)}$ are the following.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+rows & number & linear forms\\ \midrule
+update $\upd_i$ & $N$ & $y_i-2x_i-\theta_iz_i$\\
+definitions at $S_i$ & $2(N-r)$ & $t^-_{i,0}-\varepsilon_iz_i,\quad t^-_{i,1}-\varepsilon_iy_i$\\
+definitions at $S_{i+1}$ & $2(N-r)$ & $t^+_{i,0}+\varepsilon'_iz_{i+1},\quad t^+_{i,1}+\varepsilon'_ix_{i+1}$\\
+rooted & $2(N-r)$ & $\varepsilon_it^-_{i,\nu}+\varepsilon'_it^+_{i,\nu}$\\
+pins & $2r$ & $x_{\alpha_j}$; and $y_{\beta_j}$ if $j\notin\Xi$, or $z_{\alpha_j}$ if $j\in\Xi$\\ \bottomrule
+\end{tabular}
+\end{center}
+The rooted rows are those of Proposition~\ref{prop:root}.
+
+\emph{Step 3: carriers.} By Proposition~\ref{prop:carrier} each $t^\pm_{i,\nu}$ occurs in exactly one definition row, with coefficient $+1$, and each definition row contains exactly one of them. The corresponding block is a permutation matrix. By Lemma~\ref{lem:schur} we may substitute
+\[
+t^-_{i,0}=\varepsilon_iz_i,\qquad t^-_{i,1}=\varepsilon_iy_i,\qquad t^+_{i,0}=-\varepsilon'_iz_{i+1},\qquad t^+_{i,1}=-\varepsilon'_ix_{i+1}
+\]
+into the remaining rows. Carriers occur only in the rooted rows. Since $\varepsilon_i^2=\varepsilon_i'^2=1$, these become
+\[
+z_i-z_{i+1}\quad(\nu=0),\qquad y_i-x_{i+1}\quad(\nu=1).
+\]
+So $E_J\sim I\oplus\widehat M$, where $\widehat M$ has the columns $z_i,x_i,y_i$ for $i\le N$, and its rows are the $\upd_i$, the forms $z_i-z_{i+1}$ and $y_i-x_{i+1}$ for the used edges $i$, and the pins.
+
+\emph{Step 4: separation of the summands.} Used edges lie within intervals, so each row of $\widehat M$ involves the variables of one interval only. Hence $\widehat M=\bigoplus_jB_j$, where $B_j$ is a $3\ell_j\times3\ell_j$ matrix.
+
+\emph{Step 5: one interval.} Fix $j$ and write $\alpha=\alpha_j$, $\beta=\beta_j$, $\ell=\ell_j$. Let $M_0$ be the $(3\ell-1)\times3\ell$ matrix obtained from $B_j$ by omitting the last pin, that is, $y_\beta$ or $z_\alpha$. We omit the column $z_\alpha$ and order the other columns as
+\[
+x_\alpha,\,y_\alpha,\ \ z_{\alpha+1},\,x_{\alpha+1},\,y_{\alpha+1},\ \dots,\ z_\beta,\,x_\beta,\,y_\beta
+\]
+and the rows as
+\[
+x_\alpha,\ \upd_\alpha,\ \ z_\alpha-z_{\alpha+1},\ y_\alpha-x_{\alpha+1},\ \upd_{\alpha+1},\ \dots,\ \upd_\beta .
+\]
+The resulting square matrix is lower triangular with diagonal entries $\pm1$: apart from the diagonal entry, each row has nonzero entries only in earlier columns and in the omitted column $z_\alpha$. So $M_0$ satisfies the hypothesis of Lemma~\ref{lem:onerow} with $c_0=z_\alpha$. Starting from $\xi_{z_\alpha}=1$, the vector $\xi$ is determined by
+\[
+\xi_{z_i}=1,\qquad\xi_{x_\alpha}=0,\qquad\xi_{y_i}=2\xi_{x_i}+\theta_i,\qquad\xi_{x_{i+1}}=\xi_{y_i}.
+\]
+By induction $\xi_{y_{\alpha+q-1}}=\sum_{p=1}^q\theta_{\alpha+p-1}2^{q-p}$, and in particular $\xi_{y_\beta}=m_j$. Lemma~\ref{lem:onerow} gives $B_j\sim I\oplus(m_j)$ if $j\notin\Xi$, where the last pin is $y_\beta$, and $B_j\sim I\oplus(1)$ if $j\in\Xi$, where it is $z_\alpha$.
+\end{proof}
+
+\begin{example}
+For $m_j=13=1101_2$ the interval has length $4$, and the values of $y$ along it are $1,3,6,13$ times $z$.
+\end{example}
+
+By Proposition~\ref{prop:exact}, the complex $T_J$ already has the homology required in Theorem~\ref{thm:T}. It contains the $(d-1)$-skeleton of $X$, but not that of the simplex on $\Omega$.
+
+\section{Passing to the full skeleton}\label{sec:skeleton}
+
+In this section $J$ is an arbitrary set of facets of $X$. Let $\Delta$ be the simplex on $\Omega$, let $\Delta^{(d-1)}$ be its $(d-1)$-skeleton, consisting of all subsets of $\Omega$ of size at most $d$, and let $\cN=\{q\subseteq\Omega\setminus\{o\}:|q|=d\}$. Then $|\cN|=\binom{n-1}{d}$.
+
+\begin{lemma}\label{lem:chi}
+The map $\chi:Z_{d-1}(\Delta^{(d-1)})\to\Z^{\cN}$, $\zeta\mapsto(\zeta(q))_{q\in\cN}$, is an isomorphism.
+\end{lemma}
+\begin{proof}
+Repeat the proof of Proposition~\ref{prop:basis}(a) with $\Omega$ in place of $\Omega_0$ and $d$ in place of $k$. We have $\chi(\partial[o,q])=e_q$, so $\chi$ is surjective. A cycle $\sum_{q''}c_{q''}[o,q'']$ with vanishing unrooted coefficients is $0$, because its boundary has the coefficient $c_{q''}$ at the unrooted face $[q'']$.
+\end{proof}
+
+Let $\cG$ be the set of all facets of $X$ that are not free, that is, the rooted facets and the unrooted facets with a star. For $F\in\cG$ define a number $\spos(F)$ and a face $\pi(F)$:
+\begin{itemize}[leftmargin=1.6em]
+\item if $F=(oU,c)$, then $\spos(F)=0$ and $\pi(F)=U\cup c$ (omit the root);
+\item if $F=(S,c)$ and $i_0$ is the first axis with $c_{i_0}=*$, then $\spos(F)=i_0\in\{1,\dots,a\}$ and $\pi(F)=S\cup c^{(\hat{\imath}_0)}$ (omit the first star).
+\end{itemize}
+So $\pi(F)$ is a face of $F$ of codimension one that does not contain $o$. Let $\cR=\pi(\cG)\subseteq\cN$ and $\cQ=\cN\setminus\cR$.
+
+\begin{lemma}\label{lem:sp}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The map $\pi:\cG\to\cN$ is injective.
+\item If $F,F'\in\cG$, $F\ne F'$ and $\pi(F')\subset F$, then $\spos(F)>\spos(F')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $\pi(F)$ meets all $a$ axes, then $F$ is rooted and $F=\pi(F)\cup\{o\}$. Otherwise $\pi(F)$ misses exactly one axis $i_0$, and $F=\pi(F)\cup\{2_{i_0}\}$.
+
+(b) Let $F'=(oU,c)$. Then $\pi(F')=U\cup c$ consists of $k-1$ points of $\Omega_0$ and one point on each axis. The facets of $X$ containing it are the $(U\cup\{x\},c)$ with $x\in\Omega_0\setminus U$. The choice $x=o$ gives $F'$, so $x\in[s]$ and $F=(U\cup\{x\},c)$ is unrooted. As $F\in\cG$, the word $c$ has a star, and $\spos(F)\ge1>0$. Now let $F'=(S,c)$ and $\spos(F')=i_0$. The facets containing $\pi(F')$ are the $(S,\tilde c)$ with $\tilde c$ equal to $c$ outside axis $i_0$. As $F\ne F'$, $\tilde c_{i_0}\in\{0,1\}$. As $F\in\cG$, $\tilde c$ has a star. Its stars are the stars of $c$ other than the one on axis $i_0$, so they lie on later axes.
+\end{proof}
+
+\begin{lemma}\label{lem:psi}
+We have $C_d(X)=\Z^{\cG}\oplus Z_d(X)$, and the map $\psi:Z_{d-1}(X)\to\Z^{\cR}$, $\zeta\mapsto(\zeta(q))_{q\in\cR}$, is an isomorphism.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:basis}(c), $\Theta$ is an isomorphism from $Z_d(X)$ onto the coordinates of the free facets. So every $d$-chain is uniquely the sum of an element of $\Z^{\cG}$ and a cycle. Hence $\partial$ is injective on $\Z^{\cG}$, with image $\partial C_d(X)=Z_{d-1}(X)$ by Proposition~\ref{prop:low}. Consider the square matrix $\Psi_{\pi(F'),F}=(\partial F)(\pi(F'))$ with $F,F'\in\cG$. Its diagonal entries are $\pm1$. If $F\ne F'$ and the entry is not zero, then $\pi(F')\subset F$ and $\spos(F)>\spos(F')$ by Lemma~\ref{lem:sp}(b). So $\Psi$ is triangular if $\cG$ is ordered by increasing $\spos$, and it is unimodular. Since $\Psi=\psi\circ\partial|_{\Z^{\cG}}$ and $\partial|_{\Z^{\cG}}:\Z^{\cG}\to Z_{d-1}(X)$ is an isomorphism, so is $\psi$.
+\end{proof}
+
+\begin{proposition}\label{prop:complete}
+For a set $J$ of facets of $X$ let
+\[
+T'_J=\Delta^{(d-1)}\cup\{\text{facets of }X\text{ not in }J\}\cup\{\{o\}\cup q:q\in\cQ\}.
+\]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $T'_J$ is a simplicial complex on $\Omega$ containing all subsets of size at most $d$. The \emph{cone facets} $\{o\}\cup q$ with $q\in\cQ$ are not facets of $X$.
+\item $T'_J$ has $\binom{n-1}{d}-\bigl(|J|-\binom sk2^a\bigr)$ faces of dimension $d$.
+\item $\Ht_i(T'_J)=0$ for $i<d-1$, $\ \Ht_{d-1}(T'_J)\cong\coker E_J$, and $\Ht_d(T'_J)\cong\ker E_J$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) As $\Delta^{(d-1)}$ contains all sets of size at most $d$, adding any sets of size $d+1$ gives a complex. If $\{o\}\cup q$ were a facet of $X$, it would be a rooted facet $F$ with $\pi(F)=q\in\cR$, contrary to $q\in\cQ$.
+
+(2) By Lemma~\ref{lem:sp}(a), $|\cR|=|\cG|=\binom{s+1}k3^a-\binom sk2^a$. The number of $d$-faces is $\binom{s+1}k3^a-|J|+\binom{n-1}{d}-|\cR|$.
+
+(3) The $(d-1)$-skeleton of $T'_J$ is that of a simplex, so $\Ht_i(T'_J)=0$ for $i\le d-2$. Moreover $\Ht_{d-1}(T'_J)=Z_{d-1}(\Delta^{(d-1)})/\partial C_d(T'_J)$ and $\Ht_d(T'_J)=\ker(\partial|_{C_d(T'_J)})$. By Lemma~\ref{lem:chi}, these are isomorphic to the cokernel and the kernel of $\Phi=\chi\circ\partial:C_d(T'_J)\to\Z^{\cN}$. The columns of $\Phi$ correspond to the facets $F\notin J$ of $X$ and to the cone facets. The column of a cone facet $[o,q]$ is $e_q$ with $q\in\cQ$, because $[q]$ is the only face of $[o,q]$ not containing $o$. With the rows divided into $\cQ\sqcup\cR$ we get
+\[
+\Phi=\begin{pmatrix}*&I\\B&0\end{pmatrix},\qquad B=\bigl((\partial F)(q)\bigr)_{q\in\cR,\,F\notin J}=\psi\circ\partial|_{C_d(T_J)} .
+\]
+By Lemma~\ref{lem:schur}, applied to the unit block in the rows $\cQ$, $\Phi\sim I\oplus B$. Since $\psi$ is an isomorphism by Lemma~\ref{lem:psi}, $\coker B\cong Z_{d-1}(X)/\partial C_d(T_J)=\Ht_{d-1}(T_J)$ and $\ker B=Z_d(T_J)=\Ht_d(T_J)$. Proposition~\ref{prop:exact} identifies these groups with $\coker E_J$ and $\ker E_J$.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:count}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:T}}{Proof of Theorem 1.2}}
+
+For $\Xi\subseteq\{1,\dots,r\}$ let $J^\Xi$ be as in Definition~\ref{def:J}, and put
+\[
+T^{(\Xi)}=T'_{J^\Xi},\qquad T=T^{(\emptyset)},\qquad T^{(j)}=T^{(\{j\})}.
+\]
+
+\emph{Vertices and dimension.} $T^{(\Xi)}$ contains $\Delta^{(d-1)}$, so its vertices are the $n$ points of $\Omega$. By Propositions~\ref{prop:complete}(2) and \ref{prop:square} it has $\binom{n-1}{d}\ge1$ faces of dimension $d$, so its dimension is $d$.
+
+\emph{Homology.} By Proposition~\ref{prop:complete}(3) and Theorem~\ref{thm:diag}, $\Ht_{d-1}(T^{(\Xi)})\cong\bigoplus_{j\notin\Xi}\Z/m_j$, $\Ht_d(T^{(\Xi)})\cong\ker E_J=0$, and $\Ht_i(T^{(\Xi)})=0$ for $i<d-1$. For $\Xi=\emptyset$ these are (i) and (ii).
+
+\emph{Property \textup{(iii)}.} The full $(d-1)$-skeleton is contained in $T^{(\Xi)}$ by Proposition~\ref{prop:complete}(1). Since $\Ht_d(T^{(\Xi)})=0$ and $\Ht_{d-1}(T^{(\Xi)})$ is finite, the rational homology vanishes.
+
+\emph{Exchanges.} $J^\Xi$ arises from $J^\emptyset$ by replacing $(S_{\beta_j},\gamma(y))$ by $(S_{\alpha_j},\gamma(z))$ for each $j\in\Xi$. Both are free facets of $X$. The first lies in $J^\emptyset$. The second does not, because $z$ is live at $S_{\alpha_j}$ and is not pinned. The set $\cQ$ and the cone facets do not depend on $J$, and a free facet does not contain $o$, so it is not a cone facet. Therefore $T^{(\Xi)}$ arises from $T$ by removing, for each $j\in\Xi$, the facet $(S_{\alpha_j},\gamma(z))$ and adding the $d$-simplex $(S_{\beta_j},\gamma(y))$, which is not in $T$. With the homology computed above, this proves (iv) and (v).
+
+If $r=0$, there are no used sets, $J$ is the set of all free facets, and $E_J$ is the identity matrix, so all reduced homology vanishes.\qed
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:count}}{Proof of Theorem 1.1}}
+
+Let $D_n=\binom{n-74}{\fl{n/2}-23}$ be the bound in \eqref{eq:capacity}.
+
+\emph{Lower bound.} Let $n\ge103$. Every integer $m$ with $2\le m<2^{D_n}$ satisfies $\ell(m)\le D_n$. By Theorem~\ref{thm:T} with $r=1$ there is a complex on exactly $n$ vertices with $\Ht_{\fl{n/2}}\cong\Z/m$, and for $r=0$ there is one with vanishing reduced homology. Integral homology is a homotopy invariant, so these $2^{D_n}-1$ complexes have pairwise different homotopy types, and
+\begin{equation}\label{eq:lower}
+h(n)\ge2^{D_n}-1\qquad(n\ge103).
+\end{equation}
+Write $f=\fl{n/2}$ and $(u)_b=u(u-1)\cdots(u-b+1)$. Then
+\begin{equation}\label{eq:ratio}
+\frac{D_n}{B_n}=\frac{(n-74)!}{(f-23)!\,(n-f-51)!}\cdot\frac{f!\,(n-f)!}{n!}=\frac{(f)_{23}\,(n-f)_{51}}{(n)_{74}}\longrightarrow2^{-74}
+\end{equation}
+as $n\to\infty$. Hence $\log_2h(n)\ge(2^{-74}+o(1))B_n$.
+
+\emph{Upper bound.} Every complex with $n$ vertices is isomorphic to one with vertex set $[n]$, and such a complex is determined by the antichain of its facets. So $h(n)\le M(n)$, and $\log_2M(n)=(1+o(1))B_n$ by \cite{Kleitman1969}.
+
+Together these give the first three assertions. By Stirling's formula $\log_2B_n=n-\frac12\log_2n+O(1)$, and $\log_2h(n)=\Theta(B_n)$ gives the last one.\qed
+
+\subsection{\texorpdfstring{Proof of Corollary~\ref{cor:uniform}}{Proof of Corollary 1.4}}
+
+By \eqref{eq:ratio}, $D_n/B_n$ is positive for $n\ge103$ and converges to a positive limit, so there is an absolute constant $c>0$ with $2cB_n\le D_n$ for all $n\ge103$. Let $|G|\le2^{cB_n}$ and write $G\cong\bigoplus_j\Z/m_j$ with $m_j\ge2$. Since $\ell(m)\le\log_2m+1\le2\log_2m$ for $m\ge2$,
+\[
+\sum_j\ell(m_j)\le2\log_2|G|\le2cB_n\le D_n,
+\]
+and Theorem~\ref{thm:T} applies.\qed
+
+\section{Limits of the method and open questions}\label{sec:open}
+
+\subsection*{The leading constant}
+Theorem~\ref{thm:count} gives
+\[
+2^{-74}\le\liminf_{n\to\infty}\frac{\log_2h(n)}{B_n}\le\limsup_{n\to\infty}\frac{\log_2h(n)}{B_n}\le1 .
+\]
+We do not know whether $\log_2h(n)/B_n$ converges, nor any better bounds. In particular we do not determine $h(n)$ or $\log_2h(n)$ asymptotically. The number $74$ is $1+3a+1$ for our choice $a=24$. We made no attempt to minimize it.
+
+\subsection*{The invariant used}
+The lower bound distinguishes homotopy types only by the order of one cyclic homology group. We do not know how much finer invariants or larger families of complexes would add.
+
+\subsection*{Fixed dimension}
+The dimension of our complexes is $\fl{n/2}+1$. For fixed $d$, the existence of $\Q$-acyclic complexes on $O_d((\log|G|)^{1/d})$ vertices with $H_{d-1}\cong G$ \cite[Question~2]{Newman2018} remains open as far as we know. So does Newman's conjectural bound for $T_d(G)$ quoted in Section~\ref{sec:prior}.
+
+\subsection*{Small numbers of vertices}
+The inequality \eqref{eq:lower} holds from $n=103$ on, but because of the factor $2^{-74}$ it says little for moderate $n$.
+
+\section*{Status of this draft and use of AI}
+This is a draft that has not been peer reviewed. AI systems, including models in Anthropic's Claude family, OpenAI's GPT family, and Google's Gemini family, contributed to the research workflow, including mathematical exploration, construction and proof development, verification, and manuscript preparation. These roles varied across systems and stages; this statement does not imply that each model performed every task. The checks consisted of rederiving each step and of computer tests on finite instances. No step of the proof relies on a computation. Theorem~\ref{thm:T} as a whole has not been verified in a proof assistant.
+
+\bibliographystyle{amsplain}
+\bibliography{REFERENCES}
+
+\end{document}
