@@ -2,6 +2,8 @@
 
 **Version 2, 25 December 2026. Unreviewed preprint.**
 
+**Hexagon:** https://hexagonmath.org/2612.07427v2
+
 Author: Tae Coshida · ORCID: 0009-0005-8592-8389 · Independent Researcher.
 
 We prove that the base-two logarithm of the number h(n) of homotopy types of simplicial complexes on n vertices satisfies
@@ -14,7 +16,7 @@ The upper bound follows from known Dedekind-number estimates. The lower bound fo
 
 | Version | Where | Main differences |
 | --- | --- | --- |
-| 2 | the files in this repository | New and shorter construction. Realization theorem for all dimensions d with 3 ≤ d ≤ n − 13. Constant 3·2^(−15). Asymptotic number of vertices needed for given torsion (Theorem 1.5). |
+| 2 | [hexagon:2612.07427v2](https://hexagonmath.org/2612.07427v2), the files in this repository | New and shorter construction. Realization theorem for all dimensions d with 3 ≤ d ≤ n − 13. Constant 3·2^(−15). Asymptotic number of vertices needed for given torsion (Theorem 1.5). |
 | 1 | [hexagon:2612.07427v1](https://hexagonmath.org/2612.07427v1), [doi:10.5281/zenodo.25616780](https://doi.org/10.5281/zenodo.25616780), commit [`15a5e22`](https://github.com/taecoshida/line-sum-homotopy-types/tree/15a5e228fb4c4b1fa80fd82d2a740afa02db9660) | d = floor(n/2) + 1 and n ≥ 103. Constant 2^(−74). |
 
 ## Files
